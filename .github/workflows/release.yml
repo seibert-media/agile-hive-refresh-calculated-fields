@@ -1,0 +1,79 @@
+# Builds the single executable applications natively on each platform and attaches them to a GitHub release for version tags.
+# Pull requests and manual runs only build and test, to find problems before a release.
+# Releases are the only pushes to main, so pushing main isn't a trigger, as it would build each release twice.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      matrix:
+        include:
+          - target: darwin-arm64
+            runner: macos-latest
+          - target: darwin-x64
+            runner: macos-15-intel
+          - target: linux-arm64
+            runner: ubuntu-24.04-arm
+          - target: linux-x64
+            runner: ubuntu-latest
+          - target: win-arm64
+            runner: windows-11-arm
+          - target: win-x64
+            runner: windows-latest
+    env:
+      EXECUTABLE: dist/refresh-calculated-fields-${{ matrix.target }}${{ startsWith(matrix.target, 'win-') && '.exe' || '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          # building single executable applications needs Node.js 25.5 or newer
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build:executable -- --target ${{ matrix.target }}
+      - name: Smoke test
+        shell: bash
+        run: ./$EXECUTABLE --help
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.target }}
+          path: ${{ env.EXECUTABLE }}
+          if-no-files-found: error
+      - if: matrix.target == 'linux-x64'
+        uses: actions/upload-artifact@v7
+        with:
+          name: licenses
+          path: dist/THIRD-PARTY-LICENSES.md
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: release
+          merge-multiple: true
+      - name: Checksums
+        working-directory: release
+        run: sha256sum -- * > SHA256SUMS
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
