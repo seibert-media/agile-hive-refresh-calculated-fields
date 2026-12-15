@@ -219,6 +219,7 @@ interface FieldState {
 /**
  * Runs in the browser. A skeleton is an empty box of 2rem height with the background of the design token `color.background.accent.gray.subtlest`,
  * as rendered by the field views of Agile Hive, while Jira shows the field names as labels next to the values.
+ * Labels are compared by their own text, as Jira adds badges to them, e.g. the environment of an app installed from a staging or development environment.
  */
 function readFieldState(fieldNames: string[]): FieldState {
   const probe = document.createElement("div");
@@ -228,7 +229,13 @@ function readFieldState(fieldNames: string[]): FieldState {
   probe.remove();
   const skeletonHeight = parseFloat(getComputedStyle(document.documentElement).fontSize) * 2;
   const elements = [...document.querySelectorAll<HTMLElement>("body *")];
-  const shown = elements.filter((element) => element.childElementCount === 0 && fieldNames.includes(element.textContent.trim())).length;
+  const ownText = (element: HTMLElement) =>
+    [...element.childNodes]
+      .filter((node) => node.nodeType === Node.TEXT_NODE)
+      .map((node) => node.textContent)
+      .join("")
+      .trim();
+  const shown = elements.filter((element) => fieldNames.includes(ownText(element))).length;
   const loading = elements.filter(
     (element) =>
       element.childElementCount === 0 &&

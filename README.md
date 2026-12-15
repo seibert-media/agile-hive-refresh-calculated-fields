@@ -17,6 +17,10 @@ The work items are opened layer by layer, as the higher layers aggregate the val
 3. solution
 4. portfolio
 
+The script is published in the public GitHub repository [seibert-media/agile-hive-refresh-calculated-fields](https://github.com/seibert-media/agile-hive-refresh-calculated-fields).
+Each of its [releases](https://github.com/seibert-media/agile-hive-refresh-calculated-fields/releases) contains the source of a version and the executables built from it.
+[`CHANGELOG.md`](CHANGELOG.md) lists the changes of each release.
+
 ## Requirements
 
 - Google Chrome or Microsoft Edge for the executable, or [Node.js](https://nodejs.org/) 24 or later to run the script from source
