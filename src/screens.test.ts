@@ -17,7 +17,8 @@ describe("calculatedFieldKeysOf", () => {
     ["team", { name: "Bug" }, ["pi-involvement"]],
     ["team", { name: "Milestone" }, []],
     ["team", { name: "Subtask", subtask: true }, []],
-    ["sharedService", { name: "Story" }, []],
+    ["sharedService", { name: "Story" }, ["estimated-completion-date"]],
+    ["sharedService", { name: "Subtask", subtask: true }, []],
   ];
   for (const [layer, overrides, expected] of cases) {
     it(`gives ${overrides.name} in the layer ${layer} the fields ${expected.join(", ") || "none"}`, () => {

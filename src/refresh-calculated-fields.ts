@@ -129,7 +129,7 @@ export function parseOptions(args: string[], defaultBrowser: Browser = "chromium
 /** Orders the newest work items first, as they are the most likely to be in use, so their values are shown first. */
 export function layerJql(layers: readonly string[]) {
   const values = layers.map((layer) => `"${layer}"`).join(", ");
-  return `"project.agileHiveSafeLayer" IN (${values}) ORDER BY created DESC, key DESC`;
+  return `"project.agileHiveSafeLayer" IN (${values}) AND worktype IN standardWorkTypes() ORDER BY created DESC, key DESC`;
 }
 
 /** Search of the Jira work item navigator, which lists the work items of the layer. */

@@ -1,6 +1,6 @@
 {
   "name": "refresh-calculated-fields",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Refreshes the calculated Agile Hive fields after the app migration by opening the work items in the Jira issue view",
   "type": "module",

@@ -5,7 +5,7 @@ WSJF Value, Exposure, Residual Exposure, Involved Units, PI Involvement and Esti
 
 Agile Hive Cloud calculates these fields in the background, which runs into the rate limits of Atlassian after the many updates of a migration.
 The fields are also calculated when a work item is opened in the issue view, which this script automates:
-it opens all Agile Hive work items in a browser and waits until the calculated fields show their values instead of a loading skeleton.
+it opens all Agile Hive work items except subtasks in a browser and waits until the calculated fields show their values instead of a loading skeleton.
 
 Before opening the work items, the script adds the calculated fields to the view screens of the Agile Hive projects, as Jira only shows the fields on the screen of a work item and Agile Hive only calculates the shown fields.
 The migration keeps the screens of Agile Hive DC, which lack these fields. See [Screens](#screens).
@@ -37,9 +37,10 @@ The script adds each missing calculated field to the first tab of the view scree
 | ART                 | all except Objective, Risk and Milestone | WSJF Value, Involved Units, PI Involvement, Estimated Completion Date |
 | ART                 | Objective                                | Estimated Completion Date                                             |
 | Team                | all except Objective, Risk and Milestone | PI Involvement                                                        |
+| Shared service      | all                                      | Estimated Completion Date                                             |
 | Solution, ART, team | Risk                                     | Exposure, Residual Exposure                                           |
 
-Subtasks and shared service projects get no calculated fields. Fields already on any tab of the screen stay where they are.
+Subtasks get no calculated fields. Fields already on any tab of the screen stay where they are.
 The script lists the fields it adds per screen. You may remove them from the screens again after the run, the stored values stay, but they are no longer shown or recalculated.
 
 ## Usage

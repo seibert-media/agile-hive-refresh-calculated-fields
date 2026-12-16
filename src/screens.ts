@@ -25,7 +25,8 @@ interface LayerFields {
 }
 
 /**
- * Same fields per layer and work type as the screens Agile Hive Cloud sets up. Shared services have no screens of Agile Hive Cloud.
+ * Same fields per layer and work type as the screens Agile Hive Cloud sets up. Shared services have no screens of Agile Hive Cloud,
+ * but Agile Hive Cloud calculates the Estimated Completion Date of their work items, which the ART aggregates.
  * Subtasks have no calculated fields in any layer.
  */
 const layerFields: Readonly<Record<string, LayerFields>> = {
@@ -36,6 +37,7 @@ const layerFields: Readonly<Record<string, LayerFields>> = {
     byKind: { objective: ["estimated-completion-date"], risk: riskFieldKeys, milestone: [] },
   },
   team: { default: ["pi-involvement"], byKind: { objective: [], risk: riskFieldKeys, milestone: [] } },
+  sharedService: { default: ["estimated-completion-date"], byKind: {} },
 };
 
 /**

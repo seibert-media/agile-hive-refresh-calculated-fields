@@ -99,10 +99,10 @@ describe("layerSteps", () => {
     const jqls = layerSteps.map((layers) => layerJql(layers));
 
     assert.deepEqual(jqls, [
-      `"project.agileHiveSafeLayer" IN ("team", "sharedService") ORDER BY created DESC, key DESC`,
-      `"project.agileHiveSafeLayer" IN ("program") ORDER BY created DESC, key DESC`,
-      `"project.agileHiveSafeLayer" IN ("largeSolution") ORDER BY created DESC, key DESC`,
-      `"project.agileHiveSafeLayer" IN ("portfolio") ORDER BY created DESC, key DESC`,
+      `"project.agileHiveSafeLayer" IN ("team", "sharedService") AND worktype IN standardWorkTypes() ORDER BY created DESC, key DESC`,
+      `"project.agileHiveSafeLayer" IN ("program") AND worktype IN standardWorkTypes() ORDER BY created DESC, key DESC`,
+      `"project.agileHiveSafeLayer" IN ("largeSolution") AND worktype IN standardWorkTypes() ORDER BY created DESC, key DESC`,
+      `"project.agileHiveSafeLayer" IN ("portfolio") AND worktype IN standardWorkTypes() ORDER BY created DESC, key DESC`,
     ]);
   });
 });
@@ -171,7 +171,7 @@ describe("searchUrl", () => {
 
     assert.equal(
       url.href,
-      "https://example.atlassian.net/issues/?jql=%22project.agileHiveSafeLayer%22+IN+%28%22program%22%29+ORDER+BY+created+DESC%2C+key+DESC",
+      "https://example.atlassian.net/issues/?jql=%22project.agileHiveSafeLayer%22+IN+%28%22program%22%29+AND+worktype+IN+standardWorkTypes%28%29+ORDER+BY+created+DESC%2C+key+DESC",
     );
   });
 });
